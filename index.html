@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summer Camp CT Els Gorchs 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;min-height:100vh;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);padding:16px}
+.container{max-width:1200px;margin:0 auto}
+.header{background:rgba(255,255,255,0.15);border-radius:16px;padding:16px 20px;margin-bottom:16px;border:1px solid rgba(255,255,255,0.3)}
+.header h1{color:#fff;font-size:20px;font-weight:800}
+.header p{color:rgba(255,255,255,0.8);font-size:13px;margin-top:4px}
+.filtres{background:rgba(255,255,255,0.95);border-radius:16px;padding:16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.fg{flex:1 1 140px}
+.fg label{font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:4px}
+select,input[type=text],input[type=time]{width:100%;padding:8px 10px;border-radius:8px;border:1.5px solid #ddd;font-size:13px;outline:none;background:#f8f9fa}
+input[type=time]{font-size:18px;font-weight:700;color:#764ba2;text-align:center;width:140px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{padding:8px 14px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600}
+.contingut{background:rgba(255,255,255,0.95);border-radius:16px;padding:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11px;min-width:500px}
+th{padding:8px 6px;background:#f0f0f0;color:#444;font-weight:700;text-align:left;border-bottom:2px solid #ddd;white-space:nowrap;font-size:11px}
+th.gc{background:#764ba2;color:#fff}
+td{padding:5px 6px;border-bottom:1px solid #eee;vertical-align:top;font-size:10px}
+td.hc{font-weight:700;color:#555;white-space:nowrap;background:#f0f0f0}
+.dia-titol{margin:0 0 10px;color:#764ba2;font-size:14px;font-weight:800}
+.dia-bloc{margin-bottom:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.card{border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.llegenda{background:rgba(255,255,255,0.15);border-radius:16px;padding:12px 16px;margin-top:16px}
+.llegenda p{color:rgba(255,255,255,0.9);font-size:11px;font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.ll-items{display:flex;flex-wrap:wrap;gap:8px}
+.ll-item{border-radius:20px;padding:3px 10px;font-size:11px;color:#fff;font-weight:600}
+.hora-consulta{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.franja-badge{background:#764ba2;color:#fff;border-radius:10px;padding:8px 16px;display:inline-block;margin-bottom:16px;font-weight:700}
+.hora-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:16px}
+.hora-card{border-radius:10px;padding:10px 14px}
+.empty{text-align:center;color:#aaa;padding:40px}
+@media(max-width:600px){.fg{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🎾 Summer Camp CT Els Gorchs 2026</h1>
+    <p>22 de juny – 31 de juliol · 6 setmanes</p>
+  </div>
+  <div class="filtres">
+    <div class="fg"><label>Setmana</label>
+      <select id="fSetmana" onchange="render()">
+        <option>Totes</option>
+        <option>22–27 juny</option><option>29 juny – 3 jul</option><option>6–10 juliol</option>
+        <option>13–17 juliol</option><option>20–24 juliol</option><option>27–31 juliol</option>
+      </select>
+    </div>
+    <div class="fg"><label>Dia</label>
+      <select id="fDia" onchange="render()">
+        <option value="">Tots</option>
+      </select>
+    </div>
+    <div class="fg"><label>Grup</label>
+      <select id="fGrup" onchange="render()">
+        <option>Tots</option>
+        <option>Mini</option><option>Rabbits</option><option>Wolves</option><option>Bears</option>
+        <option>Base T/P</option><option>Academy T/P</option><option>HP Tennis</option>
+      </select>
+    </div>
+    <div class="fg"><label>Hora</label>
+      <select id="fHora" onchange="render()">
+        <option>Totes</option>
+        <option>8:00-8:45</option><option>8:45-9:00</option><option>9:00-9:15</option><option>9:15-10:15</option>
+        <option>10:15-10:30</option><option>10:30-10:45</option><option>10:45-11:15</option><option>11:15-11:45</option>
+        <option>11:45-12:00</option><option>12:00-12:45</option><option>12:45-13:00</option><option>13:00-14:00</option>
+        <option>14:00-15:00</option><option>15:00-16:00</option><option>16:00-16:30</option><option>16:30-17:00</option>
+        <option>17:00-18:00</option>
+      </select>
+    </div>
+    <div class="fg" style="flex:2 1 180px"><label>Cerca activitat</label>
+      <input type="text" id="fAct" placeholder="Piscina, Tennis, Anglès..." oninput="render()">
+    </div>
+    <div class="btns">
+      <button id="btnTaula" onclick="setVista('taula')" style="background:#667eea;color:#fff">📊 Taula</button>
+      <button id="btnLlista" onclick="setVista('llista')" style="background:#e9ecef;color:#333">📋 Llista</button>
+      <button id="btnHora" onclick="setVista('hora')" style="background:#e9ecef;color:#333">🕐 Hora</button>
+      <button onclick="netejar()" style="background:#e74c3c;color:#fff">✕ Netejar</button>
+    </div>
+  </div>
+  <div id="contingut" class="contingut"></div>
+  <div class="llegenda">
+    <p>Llegenda</p>
+    <div class="ll-items">
+      <span class="ll-item" style="background:#e74c3c55;border:2px solid #e74c3c">🎾 Tennis/Pàdel</span>
+      <span class="ll-item" style="background:#2980b955;border:2px solid #2980b9">🏊 Curset natació</span>
+      <span class="ll-item" style="background:#5dade255;border:2px solid #5dade2">🏖️ Piscina lliure</span>
+      <span class="ll-item" style="background:#27ae6055;border:2px solid #27ae60">⚽ Multisport</span>
+      <span class="ll-item" style="background:#16a08555;border:2px solid #16a085">💪 Físic</span>
+      <span class="ll-item" style="background:#e67e2255;border:2px solid #e67e22">🍎 Àpats</span>
+      <span class="ll-item" style="background:#f0b27a55;border:2px solid #f0b27a">😴 Migdiada</span>
+      <span class="ll-item" style="background:#e91e8c55;border:2px solid #e91e8c">🎨 Creativitat</span>
+      <span class="ll-item" style="background:#1abc9c55;border:2px solid #1abc9c">📻 Ràdio</span>
+      <span class="ll-item" style="background:#8e44ad55;border:2px solid #8e44ad">🇬🇧 Anglès</span>
+      <span class="ll-item" style="background:#f39c1255;border:2px solid #f39c12">🏕️ Dies especials</span>
+      <span class="ll-item" style="background:#764ba255;border:2px solid #764ba2">🌟 Nit Estrellada</span>
+    </div>
+  </div>
+</div>
+<script>
+const GRUPS=["Mini","Rabbits","Wolves","Bears","Base T/P","Academy T/P","HP Tennis"];
+const HORES=["8:00-8:45","8:45-9:00","9:00-9:15","9:15-10:15","10:15-10:30","10:30-10:45","10:45-11:15","11:15-11:45","11:45-12:00","12:00-12:45","12:45-13:00","13:00-14:00","14:00-15:00","15:00-16:00","16:00-16:30","16:30-17:00","17:00-18:00"];
+const DE="Dia especial";
+const SETMANES=[
+  {label:"22–27 juny",dies:["2026-06-22","2026-06-23","2026-06-25","2026-06-26"]},
+  {label:"29 juny – 3 jul",dies:["2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03"]},
+  {label:"6–10 juliol",dies:["2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10"]},
+  {label:"13–17 juliol",dies:["2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17"]},
+  {label:"20–24 juliol",dies:["2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24"]},
+  {label:"27–31 juliol",dies:["2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31"]},
+];
+
+function horariA(){return[
+  ["Acollida","Acollida","Acollida","Acollida","Acollida","Acollida","Tennis HP"],
+  ["Rebuda","Rebuda","Acollida","Acollida","Acollida","Acollida","Tennis HP"],
+  ["Rebuda","Rebuda","Rebuda","Briefing grup","Tennis/Pàdel base","Físic","Tècnica pista"],
+  ["Tennis divertit","Pàdel","Multisport","Físic / team challenge","Tennis/Pàdel base","Físic","Tècnica pista"],
+  ["Esmorzar","Esmorzar","Curset de natació","Tennis","Tennis/Pàdel base","Físic","Físic"],
+  ["Esmorzar","Esmorzar","Curset de natació","Tennis","Esmorzar","Tennis/Pàdel academy","Físic"],
+  ["Curset de natació","Multisport","Curset de natació","Tennis","Multisport","Tennis/Pàdel academy","Físic"],
+  ["Canvi roba / calma","Multisport","Esmorzar","Esmorzar","Multisport","Tennis/Pàdel academy","Piscina / lliure"],
+  ["Jocs en grup o taula / taller de ràdio","Curset de natació","Tennis","Anglès / debat","Canvi roba","Esmorzar","Piscina / lliure"],
+  ["Jocs en grup o taula / taller de ràdio","Curset de natació","Tennis","Anglès / debat","Curset de natació","Tennis/Pàdel punts","Dinar"],
+  ["Dinar","Dinar","Tennis","Transició","Curset de natació","Tennis/Pàdel punts","Dinar"],
+  ["Dinar","Dinar","Anglès jugant","Dinar","Dinar","Piscina lliure / anglès","Tennis HP"],
+  ["Migdiada","Anglès (A) / Activitats de taula, taller de ràdio (B)","Dinar","Arts & Crafts / projecte","Competició / anglès Base T/P","Dinar","Tennis HP / partits"],
+  ["Anglès jugant","Arts & Crafts","Multisport / taula","Torneig tennis/pàdel","Tennis/Pàdel base","Tennis/Pàdel partits","Pendent confirmar"],
+  ["Multisport","Piscina lliure","Piscina lliure","Piscina lliure","Piscina lliure","Tennis/Pàdel partits","Pendent confirmar"],
+  ["Multisport","Piscina lliure","Piscina lliure","Piscina lliure","Piscina lliure","Piscina lliure","Pendent confirmar"],
+  ["Acollida","Acollida","Acollida","Acollida","Acollida","Acollida","Acollida opcional"],
+];}
+
+function horariB(){return[
+  ["Acollida","Acollida","Acollida","Acollida","Acollida","Acollida","Tennis HP"],
+  ["Rebuda","Rebuda","Acollida","Acollida","Acollida","Acollida","Tennis HP"],
+  ["Rebuda","Rebuda","Rebuda","Briefing grup","Tennis/Pàdel base","Curset de natació","Tècnica pista"],
+  ["Pàdel explorador","Tennis","Multisport","Natació","Tennis/Pàdel base","Curset de natació","Tècnica pista"],
+  ["Esmorzar","Esmorzar","Curset de natació","Pàdel","Tennis/Pàdel base","Curset de natació","Físic"],
+  ["Esmorzar","Esmorzar","Curset de natació","Pàdel","Esmorzar","Tennis/Pàdel academy","Físic"],
+  ["Curset de natació","Multisport","Curset de natació","Pàdel","Multisport","Tennis/Pàdel academy","Físic"],
+  ["Canvi roba / calma","Multisport","Esmorzar","Esmorzar","Multisport","Tennis/Pàdel academy","Piscina / lliure"],
+  ["Jocs en grup o taula / taller de ràdio","Curset de natació","Pàdel","Ràdio / podcast","Canvi roba","Esmorzar","Piscina / lliure"],
+  ["Jocs en grup o taula / taller de ràdio","Curset de natació","Pàdel","Ràdio / podcast","Curset de natació","Tennis/Pàdel punts","Dinar"],
+  ["Dinar","Dinar","Pàdel","Transició","Curset de natació","Tennis/Pàdel punts","Dinar"],
+  ["Dinar","Dinar","Taller ràdio","Dinar","Dinar","Piscina lliure / anglès","Tennis HP"],
+  ["Migdiada","Anglès (A) / Activitats de taula, taller de ràdio (B)","Dinar","Jocs d'estratègia","Competició / anglès Base T/P","Dinar","Tennis HP / partits"],
+  ["Arts & Crafts","Arts & Crafts","Multisport / taula","Torneig tennis/pàdel","Tennis/Pàdel base","Tennis/Pàdel partits","Pendent confirmar"],
+  ["Multisport","Piscina lliure","Piscina lliure","Piscina lliure","Piscina lliure","Tennis/Pàdel partits","Pendent confirmar"],
+  ["Multisport","Piscina lliure","Piscina lliure","Piscina lliure","Piscina lliure","Piscina lliure","Pendent confirmar"],
+  ["Acollida","Acollida","Acollida","Acollida","Acollida","Acollida","Acollida opcional"],
+];}
+
+function horariDV(){return[
+  ["Acollida","Acollida","Acollida","Acollida","Acollida","Acollida","Tennis HP"],
+  ["Rebuda","Rebuda","Acollida","Acollida","Acollida","Acollida","Tennis HP"],
+  ["Rebuda","Rebuda","Rebuda","Briefing grup","Tennis/Pàdel base","Físic","Tècnica pista"],
+  [DE,DE,DE,DE,"Tennis/Pàdel base","Físic","Tècnica pista"],
+  [DE,DE,DE,DE,"Tennis/Pàdel base","Físic","Físic"],
+  [DE,DE,DE,DE,"Esmorzar","Tennis/Pàdel academy","Físic"],
+  [DE,DE,DE,DE,"Multisport","Tennis/Pàdel academy","Físic"],
+  [DE,DE,DE,DE,"Multisport","Tennis/Pàdel academy","Piscina / lliure"],
+  [DE,DE,DE,DE,"Canvi roba","Esmorzar","Piscina / lliure"],
+  [DE,DE,DE,DE,"Curset de natació","Tennis/Pàdel punts","Dinar"],
+  [DE,DE,DE,DE,"Curset de natació","Tennis/Pàdel punts","Dinar"],
+  [DE,DE,DE,DE,"Dinar","Piscina lliure / anglès","Tennis HP"],
+  [DE,DE,DE,DE,"Competició / anglès Base T/P","Dinar","Tennis HP / partits"],
+  [DE,DE,DE,DE,"Tennis/Pàdel base","Tennis/Pàdel partits","Pendent confirmar"],
+  [DE,DE,DE,DE,"Piscina lliure","Tennis/Pàdel partits","Pendent confirmar"],
+  [DE,DE,DE,DE,"Piscina lliure","Piscina lliure","Pendent confirmar"],
+  ["Acollida","Acollida","Acollida","Acollida","Acollida","Acollida","Acollida opcional"],
+];}
+
+const DIES_CONFIG=[
+  {data:"2026-06-22",label:"Dl 22/06",tipus:'A'},
+  {data:"2026-06-23",label:"Dm 23/06",tipus:'B'},
+  {data:"2026-06-25",label:"Dj 25/06",tipus:'B'},
+  {data:"2026-06-26",label:"Dv 26/06",tipus:'DV'},
+  {data:"2026-06-29",label:"Dl 29/06",tipus:'A'},
+  {data:"2026-06-30",label:"Dm 30/06",tipus:'B'},
+  {data:"2026-07-01",label:"Dc 01/07",tipus:'A'},
+  {data:"2026-07-02",label:"Dj 02/07",tipus:'B'},
+  {data:"2026-07-03",label:"Dv 03/07",tipus:'DV'},
+  {data:"2026-07-06",label:"Dl 06/07",tipus:'A'},
+  {data:"2026-07-07",label:"Dm 07/07",tipus:'B'},
+  {data:"2026-07-08",label:"Dc 08/07",tipus:'A'},
+  {data:"2026-07-09",label:"Dj 09/07",tipus:'B'},
+  {data:"2026-07-10",label:"Dv 10/07",tipus:'DV',especial:'aventura'},
+  {data:"2026-07-13",label:"Dl 13/07",tipus:'A'},
+  {data:"2026-07-14",label:"Dm 14/07",tipus:'B'},
+  {data:"2026-07-15",label:"Dc 15/07",tipus:'A'},
+  {data:"2026-07-16",label:"Dj 16/07",tipus:'B'},
+  {data:"2026-07-17",label:"Dv 17/07",tipus:'DV',especial:'olimpiades'},
+  {data:"2026-07-20",label:"Dl 20/07",tipus:'A'},
+  {data:"2026-07-21",label:"Dm 21/07",tipus:'B'},
+  {data:"2026-07-22",label:"Dc 22/07",tipus:'A'},
+  {data:"2026-07-23",label:"Dj 23/07",tipus:'B'},
+  {data:"2026-07-24",label:"Dv 24/07",tipus:'DV',especial:'canal'},
+  {data:"2026-07-27",label:"Dl 27/07",tipus:'A'},
+  {data:"2026-07-28",label:"Dm 28/07",tipus:'B'},
+  {data:"2026-07-29",label:"Dc 29/07",tipus:'A'},
+  {data:"2026-07-30",label:"Dj 30/07",tipus:'B',especial:'nitestrellada'},
+  {data:"2026-07-31",label:"Dv 31/07",tipus:'DV',especial:'granslam'},
+];
+
+// Pobla selector de dies
+const selDia=document.getElementById('fDia');
+DIES_CONFIG.forEach(d=>{
+  const o=document.createElement('option');
+  o.value=d.data; o.textContent=d.label; selDia.appendChild(o);
+});
+
+function getHorari(dia){
+  let h;
+  if(dia.tipus==='A') h=horariA();
+  else if(dia.tipus==='B') h=horariB();
+  else h=horariDV();
+
+  if(dia.especial==='aventura'){
+    return h.map((r,i)=>i>=3&&i<=15?r.map((_,gi)=>gi<=3?"🌊 Aventura Aquàtica / Granja Can Plana":r[gi]):r);
+  }
+  if(dia.especial==='olimpiades'){
+    return h.map((r,i)=>i>=3&&i<=15?r.map((_,gi)=>gi<=3?"🏅 Olímpiades":r[gi]):r);
+  }
+  if(dia.especial==='canal'){
+    return h.map((r,i)=>i>=3&&i<=15?r.map((_,gi)=>{
+      if(gi<=1) return "🎾 Activitat al club";
+      if(gi>=2&&gi<=6) return "🚣 Sortida Canal Olímpic";
+      return r[gi];
+    }):r);
+  }
+  if(dia.especial==='nitestrellada'){
+    return h.map((r,i)=>i===16?r.map(()=>"🌟 Nit Estrellada - Acampada (a partir de 7 anys)"):r);
+  }
+  if(dia.especial==='granslam'){
+    return h.map((r,i)=>i>=3&&i<=15?r.map((_,gi)=>gi<=3?"🎉 Grand Slam Final / Inflables piscina":r[gi]):r);
+  }
+  return h;
+}
+
+// Genera totes les dades
+const DATA=[];
+DIES_CONFIG.forEach(dia=>{
+  const horari=getHorari(dia);
+  HORES.forEach((hora,hi)=>{
+    GRUPS.forEach((grup,gi)=>{
+      DATA.push({hora,dia:dia.data,diaLabel:dia.label,grup,activitat:horari[hi][gi]||"",especial:dia.especial||null});
+    });
+  });
+});
+
+const COLORS={
+  "Tennis":"#e74c3c","Pàdel":"#8e44ad","Tennis HP":"#c0392b","Tennis divertit":"#e74c3c","Pàdel explorador":"#9b59b6",
+  "Tennis/Pàdel base":"#e67e22","Tennis/Pàdel academy":"#d35400","Tennis/Pàdel punts":"#e74c3c","Tennis/Pàdel partits":"#c0392b",
+  "Tècnica pista":"#e74c3c","Tennis HP / partits":"#c0392b","Torneig":"#e74c3c",
+  "Curset de natació":"#2980b9","Piscina / lliure":"#3498db","Piscina lliure":"#5dade2","Piscina lliure / anglès":"#2471a3","Natació":"#2980b9",
+  "Multisport":"#27ae60","Físic":"#16a085","team challenge":"#1abc9c",
+  "Esmorzar":"#f39c12","Dinar":"#e67e22","Migdiada":"#f0b27a",
+  "Acollida":"#95a5a6","Rebuda":"#bdc3c7","Canvi roba":"#aab7b8","Transició":"#d5d8dc","Briefing":"#f1c40f",
+  "Anglès":"#8e44ad","Jocs en grup":"#2ecc71","Ràdio":"#1abc9c","Taller ràdio":"#16a085",
+  "Arts & Crafts":"#e91e8c","Jocs d'estratègia":"#2ecc71",
+  "Competició":"#8e44ad","Dia especial":"#f39c12","Pendent":"#bdc3c7",
+  "Olímpiades":"#e67e22","Aventura":"#2980b9","Canal Olímpic":"#2471a3","Activitat al club":"#27ae60",
+  "Nit Estrellada":"#764ba2","Grand Slam":"#e74c3c","Sortida":"#e67e22",
+};
+function getColor(act){
+  if(!act) return "#7f8c8d";
+  for(const k of Object.keys(COLORS)) if(act.toLowerCase().includes(k.toLowerCase())) return COLORS[k];
+  return "#7f8c8d";
+}
+function toMin(t){const[h,m]=t.split(":").map(Number);return h*60+(m||0);}
+
+let vista='taula';
+function setVista(v){
+  vista=v;
+  ['Taula','Llista','Hora'].forEach(n=>{
+    const b=document.getElementById('btn'+n);
+    b.style.background=v===n.toLowerCase()?(n==='Hora'?'#e91e8c':'#667eea'):'#e9ecef';
+    b.style.color=v===n.toLowerCase()?'#fff':'#333';
+  });
+  render();
+}
+function netejar(){
+  document.getElementById('fSetmana').value='Totes';
+  document.getElementById('fDia').value='';
+  document.getElementById('fGrup').value='Tots';
+  document.getElementById('fHora').value='Totes';
+  document.getElementById('fAct').value='';
+  render();
+}
+
+function getDiesFiltrats(){
+  const setmana=document.getElementById('fSetmana').value;
+  const dia=document.getElementById('fDia').value;
+  let dies=DIES_CONFIG.map(d=>d.data);
+  if(setmana!=='Totes'){
+    const s=SETMANES.find(s=>s.label===setmana);
+    if(s) dies=s.dies;
+  }
+  if(dia) dies=dies.filter(d=>d===dia);
+  return dies;
+}
+
+function render(){
+  const diesF=getDiesFiltrats();
+  const grup=document.getElementById('fGrup').value;
+  const hora=document.getElementById('fHora').value;
+  const act=document.getElementById('fAct').value.toLowerCase();
+  const el=document.getElementById('contingut');
+  const grupsCols=grup==='Tots'?GRUPS:[grup];
+  const horesShow=hora!=='Totes'?[hora]:HORES;
+  const diesShow=DIES_CONFIG.filter(d=>diesF.includes(d.data));
+  const hasF=grup!=='Tots'||diesF.length<DIES_CONFIG.length||act!==''||hora!=='Totes';
+
+  const filtered=DATA.filter(d=>{
+    if(!diesF.includes(d.dia)) return false;
+    if(grup!=='Tots'&&d.grup!==grup) return false;
+    if(hora!=='Totes'&&d.hora!==hora) return false;
+    if(act&&!d.activitat.toLowerCase().includes(act)) return false;
+    return true;
+  });
+
+  if(vista==='hora'){
+    renderHora(el,grup,diesShow);
+    return;
+  }
+  if(vista==='llista'){
+    if(!filtered.length){el.innerHTML='<p class="empty">Cap resultat</p>';return;}
+    let h=`<p style="margin:0 0 12px;font-size:13px;color:#555"><strong>${filtered.length}</strong> registres</p><div class="cards">`;
+    filtered.forEach(d=>{
+      const c=getColor(d.activitat);
+      h+=`<div class="card" style="background:${c}22;border-left:4px solid ${c}">
+        <span style="font-weight:700;color:${c};font-size:13px">${d.activitat}</span>
+        <span style="font-size:12px;color:#555">⏰ ${d.hora} · 👥 ${d.grup}</span>
+        <span style="font-size:11px;color:#888">📅 ${d.diaLabel}</span>
+      </div>`;
+    });
+    el.innerHTML=h+'</div>';
+    return;
+  }
+  // Taula
+  let h='';
+  diesShow.forEach(dia=>{
+    const badge={aventura:" 🌊 Aventura Aquàtica",olimpiades:" 🏅 Olímpiades",canal:" 🚣 Canal Olímpic",nitestrellada:" 🌟 Nit Estrellada",granslam:" 🎉 Grand Slam Final"}[dia.especial]||'';
+    h+=`<div class="dia-bloc"><h3 class="dia-titol">📅 ${dia.label}${badge}</h3>`;
+    h+=`<table><thead><tr><th>Hora</th>${grupsCols.map(g=>`<th class="gc">${g}</th>`).join('')}</tr></thead><tbody>`;
+    horesShow.forEach((hora,hi)=>{
+      const row=grupsCols.map(g=>DATA.find(d=>d.hora===hora&&d.dia===dia.data&&d.grup===g)?.activitat||'');
+      const match=!act||row.some(a=>a.toLowerCase().includes(act));
+      if(!match) return;
+      h+=`<tr style="background:${hi%2===0?'#f8f9fa':'#fff'}"><td class="hc">${hora}</td>`;
+      row.forEach(a=>{
+        const c=getColor(a);
+        const hl=act&&a.toLowerCase().includes(act);
+        h+=`<td style="background:${a?c+(hl?'55':'15'):'transparent'};border-left:${a?`3px solid ${c}`:'none'}">
+          <span style="color:${a?c:'#ccc'};font-weight:${hl?800:500}">${a||'—'}</span></td>`;
+      });
+      h+='</tr>';
+    });
+    h+='</tbody></table></div>';
+  });
+  el.innerHTML=h||'<p class="empty">Cap resultat</p>';
+}
+
+function renderHora(el,grup,diesShow){
+  const hc=document.getElementById('horaC')?document.getElementById('horaC').value:'09:20';
+  const[hH,mH]=hc.split(':').map(Number);
+  const minC=hH*60+mH;
+  const franja=HORES.find(h=>{const[ini,fi]=h.split('-');return toMin(ini)<=minC&&minC<toMin(fi);});
+  let h=`<div class="hora-consulta">
+    <label style="font-size:13px;font-weight:700;color:#555">Consulta una hora:</label>
+    <input type="time" id="horaC" value="${hc}" onchange="render()" style="width:140px;padding:8px 10px;border-radius:8px;border:1.5px solid #ddd;font-size:18px;font-weight:700;color:#764ba2;background:#f8f9fa">
+    <span style="font-size:13px;color:#888">Activitats en curs a les <strong>${hc}</strong></span>
+  </div>`;
+  if(!franja){el.innerHTML=h+`<p class="empty">Cap activitat a les ${hc}</p>`;return;}
+  h+=`<div class="franja-badge">⏰ Franja: ${franja}</div>`;
+  diesShow.forEach(dia=>{
+    const entrades=DATA.filter(d=>d.hora===franja&&d.dia===dia.data&&(grup==='Tots'||d.grup===grup));
+    h+=`<h4 style="margin:0 0 8px;color:#764ba2;font-size:13px;font-weight:800">📅 ${dia.label}</h4><div class="hora-cards">`;
+    entrades.forEach(d=>{
+      const c=getColor(d.activitat);
+      h+=`<div class="hora-card" style="background:${c}22;border-left:4px solid ${c}">
+        <div style="font-weight:800;color:${c};font-size:13px">${d.activitat}</div>
+        <div style="font-size:12px;color:#666;margin-top:2px">👥 ${d.grup}</div>
+      </div>`;
+    });
+    h+='</div>';
+  });
+  el.innerHTML=h;
+}
+
+render();
+</script>
+</body>
+</html>
